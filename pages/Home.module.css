@@ -1,0 +1,2441 @@
+/* Retro 90s Windows style */
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #000028;
+  background-image: linear-gradient(135deg, #000028 0%, #000050 75%, #000080 100%);
+  padding: 0;
+  margin: 0;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #000000;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 800px;
+  height: 100vh;
+  max-height: 700px; /* Membatasi ketinggian maksimum */
+  display: flex;
+  flex-direction: column;
+  background-color: #c0c0c0;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #000000;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Windows 95 Bar */
+.windowsBar {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #000080, #1084d0); /* Classic blue gradient */
+  height: 25px;
+  padding: 2px;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.windowsLogo {
+  background-color: white;
+  color: #000080;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 5px;
+  font-weight: bold;
+}
+
+.windowsTitle {
+  flex-grow: 1;
+}
+
+.windowsControls {
+  display: flex;
+}
+
+.windowsControls span {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  text-align: center;
+  line-height: 16px;
+  background-color: #c0c0c0;
+  color: #000000;
+  border: 1px outset #ffffff;
+}
+
+.minimize, .maximize, .close {
+  cursor: pointer;
+}
+
+.close:hover {
+  background-color: #ff0000;
+  color: #ffffff;
+}
+
+/* Desktop */
+.desktop {
+  flex-grow: 1;
+  position: relative;
+  padding: 10px;
+  padding-left: 5px;
+  background-color: #000033;
+  background-image: linear-gradient(45deg, #000028 0%, #000050 100%);
+  overflow: auto;
+  max-height: calc(100% - 30px); /* Membatasi ketinggian desktop */
+}
+
+/* Tambahan untuk mengontrol scrolling */
+/* Untuk browser webkit (Chrome, Safari) */
+.desktop::-webkit-scrollbar {
+  width: 10px;
+}
+
+.desktop::-webkit-scrollbar-track {
+  background: #000028;
+}
+
+.desktop::-webkit-scrollbar-thumb {
+  background: #3366cc;
+  border-radius: 5px;
+}
+
+.desktop::-webkit-scrollbar-thumb:hover {
+  background: #4477dd;
+}
+
+/* Desktop Icons */
+.icons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding-top: 10px;
+  padding-left: 10px;
+  width: auto;
+  position: relative;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 10px;
+}
+
+.iconImage {
+  font-size: 32px;
+  margin-bottom: 5px;
+  filter: drop-shadow(1px 1px 0 #ffffff);
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  padding: 6px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconText {
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 10px;
+  text-align: center;
+  width: 100%;
+  text-shadow: 1px 1px 1px #000000;
+}
+
+/* Birthday Card Window */
+.birthdayCard {
+  position: absolute;
+  width: 90%;
+  max-width: 600px;
+  height: 80%;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: openWindow 0.3s ease-out;
+  z-index: 50;
+}
+
+@keyframes openWindow {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #000080, #1084d0);
+  height: 20px;
+  padding: 2px;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: move;
+  user-select: none;
+}
+
+.cardTitle {
+  flex-grow: 1;
+  margin-left: 5px;
+}
+
+.cardControls {
+  display: flex;
+}
+
+.cardControls span {
+  display: inline-call;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  text-align: center;
+  line-height: 16px;
+  background-color: #c0c0c0;
+  color: #000000;
+  border: 1px outset #ffffff;
+  cursor: pointer;
+}
+
+.cardToolbar {
+  display: flex;
+  background-color: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  height: 20px;
+  font-size: 12px;
+}
+
+.cardToolbar span {
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.cardToolbar span:hover {
+  background-color: #adadad;
+}
+
+.cardContent {
+  flex-grow: 1;
+  padding: 10px;
+  background-color: #ffffff;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Birthday Title with ASCII Art */
+.birthdayTitle {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.retroBanner {
+  background: linear-gradient(to right, #000080, #0000a0);
+  color: #ffffff;
+  font-family: 'MS Sans Serif', 'Segoe UI', sans-serif;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px 10px;
+  margin: 15px auto 25px;
+  border: 6px ridge #c0c0c0;
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  letter-spacing: 2px;
+  animation: blinkText 1.5s infinite alternate, marqueeEffect 15s linear infinite;
+  white-space: nowrap;
+  overflow: hidden;
+  text-shadow: 2px 2px 0 #000000;
+  position: relative;
+  width: 92%;
+  max-width: 500px;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.retroBanner::before, .retroBanner::after {
+  content: '🎉';
+  font-size: 20px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: bounce 0.8s infinite alternate;
+}
+
+.retroBanner::before {
+  left: 10px;
+}
+
+.retroBanner::after {
+  right: 10px;
+}
+
+.retroBanner span {
+  font-size: 22px;
+  display: inline-block;
+  animation: pulse 1s infinite alternate;
+  margin: 0 10px;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(-50%) scale(1); }
+  100% { transform: translateY(-50%) scale(1.2); }
+}
+
+@keyframes blinkText {
+  0%, 75% { opacity: 1; }
+  76%, 100% { opacity: 0.8; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.3); }
+}
+
+@keyframes marqueeEffect {
+  0%, 100% { background-color: #000080; }
+  25% { background-color: #008080; }
+  50% { background-color: #800080; }
+  75% { background-color: #800000; }
+}
+
+/* Styling untuk judul utama */
+.birthdayHeading {
+  font-size: 32px;
+  color: #ffff00;
+  text-shadow: 2px 2px 0 #000080;
+  margin: 15px 0;
+  animation: rainbow 3s infinite;
+  text-align: center;
+  font-family: 'VT323', 'Press Start 2P', monospace;
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+@keyframes rainbow {
+  0% { color: #ff0000; }
+  20% { color: #ff8000; }
+  40% { color: #ffff00; }
+  60% { color: #00ff00; }
+  80% { color: #0000ff; }
+  100% { color: #ff00ff; }
+}
+
+/* Message Box */
+.messageBox {
+  border: 2px inset #ffffff;
+  margin: 10px 0;
+  background-color: #ffffff;
+}
+
+.messageBoxHeader {
+  background-color: #000080;
+  color: #ffffff;
+  padding: 3px;
+  font-size: 12px;
+}
+
+.messageBoxContent {
+  padding: 10px;
+  background-color: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  white-space: pre-line;
+  min-height: 100px;
+}
+
+.messageBoxSender {
+  font-style: italic;
+  text-align: right;
+  padding: 5px 10px;
+  color: #0000aa;
+}
+
+.retroNote {
+  margin-top: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #ff00ff;
+  text-align: center;
+  line-height: 1.2;
+  text-shadow: 1px 1px #000000;
+  animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+/* Pixel Art */
+.pixelArt {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.cake {
+  width: 64px;
+  height: 64px;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC1UlEQVR4Xu2azUtUURjGn3NnxmYQdFOLIFwELlyJWzcRRn9A9AdEiBu3QkGLwHAhQRsXIm4UXLdw48KVq4jACMdxZhQzx3vP8XznF57FvblnuM7cOe9i4My8z/v8mHvvfAcIX4X3nxBAeICEQAQBeQiGByR8EiQEIgQkD0gIXM7/EAISAjIJSgiIFoheQLSCogVEC4gWEC0gWkC0gGgB0QKiBUQLiBYQLSBaQLSAaIHDi+FnxnFv8E3c8DqeBd/HF+fr+MF8GV+YG+JT5lb4Hq4gX8VX47/xtfivEePncSHG68BPccPjuNbxl+OucuvcBl5kF3KRX8GRG3gEGlR4HN8Z9nGuI/4TbA3uIQqkqOBiODDdD0PgRu4ZCmMXL1CIoKBSCFnHm3QL8D37AgfxPh5QD8TJJ7A9VAwcLEZq4xztDvvOXdz2u3gVZr8GC6pCYAU4AZymWwB27izuTLMaXhqp3UrU6SAIZFHgJfkCJj9MuaEpUXClMPiVeQEcmwmepiJ8bUE2fwxHZPMNl/kYXl+TPZD9v0MIFBFN8gTo0+WiQ1V1UL7Gl/0IeygAzn8H9rqBZBPJFXC+g5GFEVzLXKsYvur2DXLZ3cfdW91AsnH41wO+FT+jBQtb+a1SgHVw1dzx3XPsZPdQ3CgCKzngLLZUvQyI8kxh5GJRZuKwRwnAA2wD33M/kMftQFwpUOzgnJuXPAB6QDH3E3ncAQyDJXKmCBR7OA4CgHwARThBCAHgW/I1kAvIB8TQF+FbGjrJA8IASA0vTILhB0F6AcbOXxcARgGgD4GBcgB5QAlAswRADYKdnGWxH0UINB1AHfIC4OQlB0BaQA5IBhEChUGtmz15A+wKKO0KPAFYJheBpTKLFEMPgC4XQQv0fwfYHr8CtmsXkCwAA8CgXUBX4K4dgV3y/a3ZaOTAzWn+/79vf4aCd7IKsP82AAAAAElFTkSuQmCC');
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.balloon1, .balloon2 {
+  width: 32px;
+  height: 64px;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/ElEQVR4Xu2WMQ6DMAxFTS9ROYAdmDt07sjGxlDYGDt0ZuYOHSruAJUqnSI7cmQnjuoCUlzJ5Cf9xM/J8K/X4QAcgAPw3gGllHmep1maptE59ziAlFLSNJV5nt+UUq/RATjnJIoiEkKQ67qODtDzTZJkNYoxdgjTsgn2XZbl5XEAWZbR8ZUh2nM2Adq2fQshviYVRTEGaXDmfSzAsiykBwI0TaMFaJrmaxNCKIB6rzmXOWcF0GXrAbRSB+iX0HuvBzArVvJkjJ0CMF4HMMZ8HMDVvwOscxnuMd5DAOD7MeZ/AADMCcZjnNeL+BOAHYA9AB15Z5gPe1/v4PzPDnwDctFuCMXEn7EAAAAASUVORK5CYII=');
+  background-repeat: no-repeat;
+  background-size: contain;
+  animation: float 2s infinite alternate;
+}
+
+.balloon2 {
+  animation-delay: 0.5s;
+  transform: scaleX(-1);
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.gift {
+  width: 64px;
+  height: 64px;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABuklEQVR4Xu2aQU7DMBBF/5hKXIMLwA24CuICiCtwB07AFVjBBWDHAdqVY4WQcIGqgNIQlajaJnbsccbTrKOM5/+xnXESIdz0/P5xuTn7uL6KLMt1bDHXWv+s12/Pby/zIEhVN/Z8/6GMMc77bhNI0H2/CQCsCSCANeCbQAjACPgmEAL9IhAJBMPgR0C9vZm9vr0nv8wopYQQ30mIiZlVvfnG/Fa/n3h/O5vhKgjJmcAmlDsNDGOAQQgZbf+GwdIK3IEu02mGSELJWCTNARwUjB0GRg5Mbs6vhRCLIc647XPOHhTNtqq0NRklZAhwZvyqMueKoOOhq5WINb89IBgCnIDa+G4AONMr7VmqtXpY/5/ZnUTXx1ZtvXcAHBWHAAJ+3/WXRcDOEcZkXhbBYUlsV3SLYJUFawZV1e04CwGAYUiFFglUOaBxFFw0COG9MkStDnDqgNjKj2nPOkuoEwBnUbLWmiVAJBAMg+wDgiGAUZBlMEsBbIO4QxirAB4H4USI5wG4Icbj8D/nAm1HUb7y2zt8HQr4uBrHNMBHBBxACkAKQAnwUQWcO8AHmJQ1/gCxG8bsKGEYNAAAAABJRU5ErkJggg==');
+  background-repeat: no-repeat;
+  background-size: contain;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Taskbar */
+.taskbar {
+  height: 30px;
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  z-index: 100;
+  justify-content: space-between; /* Untuk memastikan jam di ujung kanan */
+}
+
+.startButton {
+  display: flex;
+  align-items: center;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  height: 22px;
+  padding: 0 5px;
+  margin-right: 5px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.startButton:active {
+  border: 2px inset #ffffff;
+}
+
+.windowsIcon {
+  margin-right: 5px;
+  font-weight: bold;
+  color: #008080;
+}
+
+.taskbarPrograms {
+  flex-grow: 1;
+  display: flex;
+}
+
+.program {
+  height: 22px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  padding: 0 10px;
+  margin-right: 5px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.taskbarTime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #c0c0c0;
+  border: 2px inset #ffffff;
+  padding: 2px 10px;
+  height: 26px;
+  font-size: 10px;
+  min-width: 90px;
+  margin-left: auto; /* Mendorong jam ke kanan */
+}
+
+/* Styling untuk digital clock */
+.digitalClock {
+  font-size: 12px;
+  font-weight: bold;
+  font-family: 'MS Sans Serif', 'Segoe UI', sans-serif;
+}
+
+.digitalDate {
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 10px;
+  color: #000000;
+  line-height: 1.1; /* Memperbaiki line height untuk tanggal */
+}
+
+/* Loading Screen */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  padding: 40px;
+  border-radius: 0;
+  color: #ffffff;
+}
+
+.loadingText {
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.progressBar {
+  width: 300px;
+  height: 20px;
+  background-color: #000000;
+  border: 2px solid #ffffff;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 100%;
+  background-color: #ffffff;
+  width: 0;
+  animation: loading 2s ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes loading {
+  0% { width: 0; }
+  50% { width: 60%; }
+  75% { width: 75%; }
+  100% { width: 100%; }
+}
+
+.loadingSubtext {
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 18px;
+}
+
+/* Media Queries */
+@media (max-width: 600px) {
+  .container {
+    height: 500px;
+  }
+  
+  .retroBanner {
+    font-size: 16px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .birthdayHeading {
+    font-size: 18px;
+  }
+  
+  .messageBoxContent {
+    font-size: 12px;
+  }
+  
+  .pixelArt {
+    flex-wrap: wrap;
+  }
+}
+
+/* Media queries tambahan untuk perangkat mobile modern */
+@media (max-width: 480px) {
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    padding-top: 15px;
+    justify-content: space-around;
+  }
+  
+  .icon {
+    width: 70px;
+    margin-right: 0;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .iconImage {
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+  }
+  
+  .iconText {
+    font-size: 12px;
+  }
+  
+  .taskbar {
+    height: 35px;
+  }
+  
+  .startButton {
+    height: 28px;
+    font-size: 14px;
+  }
+  
+  .windowsIcon {
+    font-size: 16px;
+    padding: 2px 3px;
+  }
+  
+  .program {
+    height: 28px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  
+  .taskbarTime {
+    min-width: 60px;
+    height: 28px;
+  }
+  
+  .digitalClock {
+    font-size: 11px;
+  }
+  
+  .digitalDate {
+    font-size: 10px;
+  }
+  
+  .birthdayCard, .musicPlayer, .photoViewer, .notepad, .cakeWindow {
+    width: 90% !important;
+    max-width: 400px;
+    height: auto !important;
+    min-height: 300px;
+    top: 15% !important;
+    left: 5% !important;
+  }
+  
+  .cardHeader, .cardToolbar {
+    padding: 0 10px;
+  }
+  
+  .cardTitle {
+    font-size: 10px;
+  }
+  
+  .cardControls span {
+    width: 16px;
+    height: 16px;
+    line-height: 15px;
+  }
+  
+  .retroBanner {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  
+  .birthdayHeading {
+    font-size: 18px;
+  }
+  
+  .messageBox {
+    margin: 12px 0;
+  }
+  
+  .messageBoxHeader {
+    font-size: 11px;
+  }
+  
+  .messageBoxContent {
+    font-size: 12px;
+    padding: 5px;
+  }
+  
+  .messageBoxSender {
+    font-size: 11px;
+  }
+  
+  .retroNote {
+    font-size: 10px;
+  }
+  
+  .retroNote p {
+    margin: 2px 0;
+  }
+  
+  .pixelArt {
+    height: 50px;
+  }
+  
+  .cake, .gift {
+    height: 40px;
+    width: 40px;
+  }
+  
+  .balloon1, .balloon2 {
+    height: 50px;
+    width: 30px;
+  }
+  
+  .playerContent {
+    padding: 10px 15px;
+    gap: 12px;
+  }
+  
+  .trackTitle {
+    font-size: 14px;
+  }
+  
+  .trackArtist {
+    font-size: 12px;
+  }
+  
+  .timeInfo {
+    font-size: 10px;
+  }
+  
+  .playerButton {
+    width: 35px;
+    height: 28px;
+    font-size: 14px;
+  }
+  
+  .photoContent {
+    padding: 8px;
+  }
+  
+  .photoButton {
+    font-size: 10px;
+    min-width: 65px;
+    padding: 2px 5px;
+  }
+  
+  .polaroid {
+    margin-bottom: 10px;
+  }
+  
+  .slideImage {
+    min-height: 130px;
+  }
+  
+  .polaroid p {
+    font-size: 11px;
+  }
+  
+  .cakeTitle {
+    font-size: 18px;
+  }
+  
+  .cakeImage {
+    height: 100px;
+    margin-bottom: 10px;
+  }
+  
+  .cakeMessage {
+    font-size: 12px;
+  }
+  
+  .blowButton, .relightButton {
+    font-size: 12px;
+  }
+  
+  .startButton, .program {
+    height: 25px;
+    font-size: 12px;
+    min-width: auto;
+  }
+  
+  .startButton:active, .program:active {
+    font-size: 11px;
+  }
+  
+  .icon {
+    margin-bottom: 8px;
+  }
+  
+  .icon:active {
+    transform: translateY(2px);
+  }
+  
+  .iconImage {
+    max-width: 40px;
+  }
+  
+  .icon:active .iconImage {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+  
+  /* Tambahan untuk memperbaiki tampilan tombol pada iPhone */
+  .program, .startButton {
+    -webkit-appearance: none;
+    appearance: none;
+    user-select: none;
+  }
+  
+  /* Perbaikan untuk memastikan tidak ada glitch */
+  .desktop {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Pastikan desktop memenuhi layar */
+  .container {
+    height: 100svh; /* Small Viewport Height - modern way to handle mobile heights */
+  }
+  
+  .musicPlayer {
+    width: 85% !important;
+    max-width: 340px;
+    height: auto !important;
+    min-height: 330px;
+    max-height: 400px;
+  }
+  
+  .playlistContainer {
+    max-height: 100px;
+  }
+  
+  .playlistItem {
+    padding: 2px 4px;
+    font-size: 11px;
+  }
+  
+  .playerContent {
+    padding: 10px 15px;
+    gap: 12px;
+  }
+  
+  .trackInfo {
+    margin-bottom: 5px;
+  }
+  
+  .trackTitle {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  
+  .trackArtist {
+    font-size: 12px;
+  }
+  
+  .playerControls {
+    margin-bottom: 5px;
+  }
+  
+  .timeInfo {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+  
+  .progressBar {
+    margin-bottom: 5px;
+    height: 8px;
+  }
+  
+  .volumeControl {
+    margin: 5px 0;
+  }
+  
+  .volumeControl input {
+    height: 6px;
+  }
+  
+  .playerWrapper {
+    gap: 3px;
+  }
+  
+  .musicPlayer .cardTitle {
+    font-size: 10px;
+  }
+}
+
+/* iPhone specific adjustments */
+@media (max-width: 390px) and (max-height: 844px) {
+  .icons {
+    padding-top: 15px;
+    padding-left: 15px;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .icon {
+    min-width: 60px;
+    min-height: 60px;
+  }
+  
+  .iconImage {
+    width: 45px;
+    height: 45px;
+    font-size: 26px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  .iconText {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 1px 2px;
+    background-color: rgba(0, 0, 32, 0.5);
+    border-radius: 4px;
+  }
+  
+  .taskbar {
+    height: 40px;
+    padding: 3px 5px;
+  }
+  
+  .startButton {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  
+  .windowsIcon {
+    font-size: 16px;
+    margin-right: 4px;
+  }
+  
+  .program {
+    height: 30px;
+    font-size: 12px;
+    min-width: 60px;
+  }
+  
+  .taskbarTime {
+    height: 30px;
+    padding: 2px 8px;
+    min-width: 75px;
+  }
+  
+  .digitalClock {
+    font-size: 13px;
+  }
+  
+  .digitalDate {
+    font-size: 10px;
+  }
+  
+  .birthdayCard, .musicPlayer, .photoViewer, .notepad, .cakeWindow {
+    min-height: 50vh;
+    max-height: 75vh;
+    top: 5% !important;
+  }
+  
+  .retroBanner {
+    font-size: 12px;
+  }
+  
+  .birthdayHeading {
+    font-size: 14px;
+  }
+  
+  .messageBoxContent {
+    font-size: 10px;
+  }
+  
+  .retroNote {
+    font-size: 8px;
+  }
+  
+  .taskbarPrograms {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    padding-bottom: 2px;
+  }
+  
+  .taskbarPrograms::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome/Safari */
+  }
+  
+  .program {
+    flex: 0 0 auto;
+    min-width: 70px;
+  }
+  
+  /* Add active states for better touch feedback */
+  .icon:active .iconImage {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+  
+  .icon:active .iconText {
+    color: #ffffff;
+    text-shadow: 0 0 3px #ffffff;
+  }
+  
+  .musicPlayer {
+    width: 85% !important;
+    max-width: 330px;
+    min-height: 220px;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+  }
+  
+  .cardHeader {
+    padding: 0 4px;
+  }
+  
+  .playerContent {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  
+  .playerButton {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    border-radius: 4px;
+  }
+  
+  .progressBar {
+    height: 6px;
+  }
+  
+  .volumeControl {
+    align-items: center;
+  }
+  
+  .volumeControl span {
+    font-size: 16px;
+  }
+  
+  .playerWrapper {
+    gap: 2px;
+  }
+}
+
+/* Mode landscape di mobile */
+@media (max-height: 480px) and (orientation: landscape) {
+  .icons {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 8px;
+    padding-left: 10px;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  
+  .icon {
+    width: 50px;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+  
+  .iconImage {
+    font-size: 22px;
+    width: 32px;
+    height: 32px;
+  }
+  
+  .iconText {
+    font-size: 9px;
+  }
+  
+  .taskbar {
+    height: 30px;
+  }
+  
+  .startButton, .program {
+    height: 25px;
+    font-size: 12px;
+  }
+  
+  .taskbarTime {
+    height: 25px;
+    min-width: 70px;
+  }
+}
+
+/* Active window styling */
+.activeWindow {
+  z-index: 10;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Start menu */
+.startMenu {
+  position: absolute;
+  left: 0;
+  bottom: 30px;
+  width: 200px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.startMenuHeader {
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: white;
+  padding: 4px 8px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.startMenuLogo {
+  background-color: white;
+  color: #000080;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.startMenuItems {
+  padding: 2px;
+}
+
+.startMenuItem {
+  padding: 4px 8px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.startMenuItem span {
+  margin-right: 8px;
+  width: 20px;
+  display: inline-block;
+  text-align: center;
+}
+
+.startMenuItem:hover {
+  background-color: #000080;
+  color: white;
+}
+
+.startMenuSeparator {
+  height: 1px;
+  background-color: #808080;
+  margin: 4px 0;
+}
+
+.startActive {
+  background-color: #808080;
+  border: 2px inset #ffffff;
+}
+
+/* Active program in taskbar */
+.activeProgram {
+  background-color: #808080;
+  border: 2px inset #ffffff;
+}
+
+/* Music Player Window */
+.musicPlayer {
+  position: absolute;
+  width: 320px;
+  height: 350px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: openWindow 0.3s ease-out;
+}
+
+.playerContent {
+  flex-grow: 1;
+  padding: 10px;
+  background-color: #c0c0c0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.trackInfo {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.trackTitle {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackArtist {
+  font-size: 12px;
+  color: #333;
+}
+
+/* Styling untuk playlist */
+.playlistContainer {
+  flex-grow: 1;
+  overflow-y: auto;
+  background-color: white;
+  border: 2px inset #ffffff;
+  margin-bottom: 8px;
+  max-height: 120px;
+  font-family: 'MS Sans Serif', 'Segoe UI', sans-serif;
+  font-size: 12px;
+}
+
+.playlistItem {
+  padding: 3px 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlistItem:hover {
+  background-color: #000080;
+  color: white;
+}
+
+.activeTrack {
+  background-color: #000080;
+  color: white;
+}
+
+.trackNumber {
+  margin-right: 5px;
+  font-weight: bold;
+  display: inline-block;
+  width: 18px;
+}
+
+.trackName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playerControls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  gap: 5px;
+}
+
+/* Style untuk elemen waktu */
+.timeInfo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 3px;
+  font-family: 'MS Sans Serif', 'Courier New', monospace;
+}
+
+.playerButton {
+  width: 40px;
+  height: 30px;
+  margin: 0 2px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.playerButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.playerButton:active:not(:disabled) {
+  border: 2px inset #ffffff;
+}
+
+.progressBar {
+  width: 100%;
+  height: 10px;
+  background-color: #000000;
+  border: 2px inset #ffffff;
+  position: relative;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.progress {
+  height: 100%;
+  background-color: #1084d0;
+  width: 0;
+}
+
+.volumeControl {
+  display: flex;
+  align-items: center;
+  margin: 5px 0 10px;
+}
+
+.volumeControl span {
+  margin-right: 10px;
+}
+
+.volumeControl input {
+  flex-grow: 1;
+  height: 8px;
+}
+
+/* Photo Viewer Window */
+.photoViewer {
+  position: absolute;
+  width: 450px;
+  height: auto;
+  min-height: 400px;
+  max-height: 550px; /* Menambah max-height agar bisa menampung gambar portrait */
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  overflow: visible;
+  animation: openWindow 0.3s ease-out;
+  z-index: 50;
+}
+
+.photoContent {
+  padding: 12px;
+  height: calc(100% - 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: auto;
+  position: relative;
+}
+
+.photo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 280px;
+  max-height: 400px; /* Menambah max-height untuk menampung gambar portrait */
+  padding-top: 20px;
+  padding-bottom: 60px;
+  overflow: visible;
+}
+
+.gallerySlideshow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+}
+
+.slideCounter {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  z-index: 15;
+  border: 1px solid white;
+  font-family: 'MS Sans Serif', sans-serif;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px black;
+}
+
+.polaroid {
+  background-color: white;
+  padding: 15px 15px 25px 15px; /* Mengurangi padding bawah karena tidak ada caption */
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease, filter 0.2s ease, box-shadow 0.3s ease;
+  filter: sepia(0.2);
+  width: 92%;
+  max-width: 320px; /* Sedikit memperbesar ukuran maximum width */
+  margin: 15px auto 20px auto; /* Mengurangi margin bawah */
+  position: relative;
+  animation: slideFromRight 0.5s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  aspect-ratio: auto; /* Menghapus fixed aspect ratio agar menyesuaikan dengan konten */
+}
+
+.slideImage {
+  width: 100%;
+  height: auto;
+  min-height: 160px; /* Meningkatkan minimum height */
+  max-height: 260px; /* Meningkatkan maximum height */
+  background-color: #f5f5f5;
+  margin-bottom: 15px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  border: 1px solid #ddd;
+  position: relative;
+  object-fit: contain;
+}
+
+/* Kelas tambahan untuk orientasi gambar */
+.portraitImage {
+  width: 90%;
+  max-height: 260px;
+  margin: 0 auto;
+}
+
+.landscapeImage {
+  width: 100%;
+  max-height: 160px;
+}
+
+.videoFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 80px;
+  background-color: #000;
+  color: #fff;
+}
+
+.polaroid p {
+  text-align: center;
+  font-family: 'Comic Sans MS', cursive;
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+  width: 100%;
+  font-weight: bold;
+  padding-top: 5px;
+  position: relative;
+  text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+  letter-spacing: 0.5px;
+}
+
+.videoContainer {
+  width: 90%;
+  height: 280px;
+  background-color: black;
+  border: 2px solid #fff;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+  position: relative;
+  animation: videoAppear 0.5s;
+  margin-bottom: 10px;
+  transition: all 0.4s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+@keyframes videoAppear {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.videoContainer.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  margin: 0;
+  background-color: #000;
+}
+
+.slideVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+  background-color: #000;
+}
+
+.videoContainer.fullscreen .slideVideo {
+  object-fit: contain;
+  max-width: 95vw;
+  max-height: 90vh;
+}
+
+.closeFullscreenBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: 1px solid white;
+  padding: 5px 10px;
+  cursor: pointer;
+  z-index: 10000;
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 12px;
+  display: none;
+}
+
+.videoContainer.fullscreen .closeFullscreenBtn {
+  display: block;
+}
+
+.photoToolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  background-color: #c0c0c0;
+  padding: 8px 5px;
+  border-top: 1px solid #808080;
+  z-index: 20;
+}
+
+/* Menyembunyikan toolbar saat dalam mode fullscreen */
+.videoContainer.fullscreen ~ .photoToolbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Menyembunyikan counter slide saat dalam mode fullscreen */
+.videoContainer.fullscreen ~ .slideCounter {
+  opacity: 0;
+}
+
+/* Style untuk keyboard navigation info saat fullscreen */
+.keyboardHint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 10001;
+  font-family: 'MS Sans Serif', sans-serif;
+  text-align: center;
+}
+
+.videoContainer.fullscreen .keyboardHint {
+  opacity: 0.8;
+  animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+.photoButton {
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  min-width: 80px;
+  text-align: center;
+  margin: 0 2px;
+  margin-bottom: 4px;
+  transition: background-color 0.2s;
+  height: 25px;
+  line-height: 15px;
+  font-weight: bold;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.photoButton:active {
+  border: 2px inset #ffffff;
+  background-color: #a0a0a0;
+}
+
+.photoButton:hover {
+  background-color: #d0d0d0;
+}
+
+/* Retro video controls */
+.videoContainer::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 12px;
+  background: linear-gradient(to right, #ff0000, #00ff00, #0000ff);
+  z-index: 2;
+}
+
+/* Scanline effect for videos */
+.videoContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.15));
+  background-size: 100% 4px;
+  z-index: 1;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+/* Notepad Window */
+.notepad {
+  position: absolute;
+  width: 400px;
+  height: 350px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: openWindow 0.3s ease-out;
+  z-index: 50;
+}
+
+.notepadContent {
+  flex-grow: 1;
+  padding: 2px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Styling untuk notepad textarea */
+.notepadTextarea {
+  flex-grow: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 8px;
+  background-color: #ffffff;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Party Mode */
+:global(.party-mode) .desktop {
+  animation: partyBackground 5s infinite;
+}
+
+:global(.party-mode) .birthdayHeading {
+  animation: rainbow 0.5s infinite;
+  font-size: 28px;
+}
+
+:global(.party-mode) .pixelArt > div {
+  animation-duration: 0.5s;
+}
+
+@keyframes partyBackground {
+  0% { background-color: #008080; }
+  20% { background-color: #800080; }
+  40% { background-color: #800000; }
+  60% { background-color: #008000; }
+  80% { background-color: #000080; }
+  100% { background-color: #008080; }
+}
+
+/* Draggable Windows */
+.birthdayCard, .musicPlayer, .photoViewer, .notepad {
+  position: absolute;
+}
+
+/* Update Window Header for dragging */
+.cardHeader {
+  cursor: move;
+  user-select: none;
+}
+
+/* Minimize/Maximize/Close buttons */
+.minimize:hover, .maximize:hover {
+  background-color: #dddddd;
+}
+
+/* Add hover effect to program buttons */
+.program:hover {
+  border-color: #000080;
+}
+
+/* Active program styling */
+.program.activeProgram {
+  background-color: #adadad;
+  border: 2px inset #ffffff;
+}
+
+/* Shutdown Screen */
+.shutdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.loveMessage {
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 48px;
+  font-weight: bold;
+  color: #ff1493;
+  text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff69b4;
+  animation: heartbeat 1s infinite, rainbow 3s infinite;
+  margin-top: 2rem;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Loading Screen */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  padding: 40px;
+  border-radius: 0;
+  color: #ffffff;
+}
+
+.loadingText {
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.progressBar {
+  width: 300px;
+  height: 20px;
+  background-color: #000000;
+  border: 2px solid #ffffff;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 100%;
+  background-color: #ffffff;
+  width: 0;
+  animation: loading 2s ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes loading {
+  0% { width: 0; }
+  50% { width: 60%; }
+  75% { width: 75%; }
+  100% { width: 100%; }
+}
+
+.loadingSubtext {
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 18px;
+}
+
+/* Cake Window and Animation */
+.cakeWindow {
+  position: absolute;
+  width: 350px;
+  height: 400px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: openWindow 0.3s ease-out;
+  z-index: 50;
+}
+
+.cakeContent {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  text-align: center;
+}
+
+.cakeTitle {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff4500;
+  text-shadow: 1px 1px 0px #000;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.cakeImage {
+  width: 200px;
+  height: 200px;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC1UlEQVR4Xu2azUtUURjGn3NnxmYQdFOLIFwELlyJWzcRRn9A9AdEiBu3QkGLwHAhQRsXIm4UXLdw48KVq4jACMdxZhQzx3vP8XznF57FvblnuM7cOe9i4My8z/v8mHvvfAcIX4X3nxBAeICEQAQBeQiGByR8EiQEIgQkD0gIXM7/EAISAjIJSgiIFoheQLSCogVEC4gWEC0gWkC0gGgB0QKiBUQLiBYQLSBaQLSAaIHDi+FnxnFv8E3c8DqeBd/HF+fr+MF8GV+YG+JT5lb4Hq4gX8VX47/xtfivEePncSHG68BPccPjuNbxl+OucuvcBl5kF3KRX8GRG3gEGlR4HN8Z9nGuI/4TbA3uIQqkqOBiODDdD0PgRu4ZCmMXL1CIoKBSCFnHm3QL8D37AgfxPh5QD8TJJ7A9VAwcLEZq4xztDvvOXdz2u3gVZr8GC6pCYAU4AZymWwB27izuTLMaXhqp3UrU6SAIZFHgJfkCJj9MuaEpUXClMPiVeQEcmwmepiJ8bUE2fwxHZPMNl/kYXl+TPZD9v0MIFBFN8gTo0+WiQ1V1UL7Gl/0IeygAzn8H9rqBZBPJFXC+g5GFEVzLXKsYvur2DXLZ3cfdW91AsnH41wO+FT+jBQtb+a1SgHVw1dzx3XPsZPdQ3CgCKzngLLZUvQyI8kxh5GJRZuKwRwnAA2wD33M/kMftQFwpUOzgnJuXPAB6QDH3E3ncAQyDJXKmCBR7OA4CgHwARThBCAHgW/I1kAvIB8TQF+FbGjrJA8IASA0vTILhB0F6AcbOXxcARgGgD4GBcgB5QAlAswRADYKdnGWxH0UINB1AHfIC4OQlB0BaQA5IBhEChUGtmz15A+wKKO0KPAFYJheBpTKLFEMPgC4XQQv0fwfYHr8CtmsXkCwAA8CgXUBX4K4dgV3y/a3ZaOTAzWn+/79vf4aCd7IKsP82AAAAAElFTkSuQmCC');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  position: relative;
+  margin: 0 auto 30px auto;
+  display: block;
+  background-color: #f9f5e3;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Tambahkan ikon kue besar sebagai fallback jika gambar tidak muncul */
+.cakeImage::before {
+  content: "🎂";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -70%);
+  font-size: 80px;
+  z-index: 1;
+  opacity: 0.3;
+}
+
+.candleFlame {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 30px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(255,247,137,1) 25%, rgba(255,179,38,1) 50%, rgba(255,71,0,1) 100%);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00;
+  opacity: 1;
+  animation: flicker 0.5s infinite alternate;
+  transform-origin: center bottom;
+  z-index: 2;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1.0, 1.0) rotate(-2deg); }
+  25% { transform: translateX(-50%) scale(1.1, 0.9) rotate(2deg); }
+  50% { transform: translateX(-50%) scale(0.9, 1.1) rotate(-1deg); }
+  75% { transform: translateX(-50%) scale(1.05, 0.95) rotate(1deg); }
+  100% { transform: translateX(-50%) scale(1.0, 1.0) rotate(0deg); }
+}
+
+.blowEffect {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  transform-origin: center;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  z-index: 3;
+}
+
+.blowEffect.active {
+  animation: blow 1s forwards;
+}
+
+@keyframes blow {
+  0% { transform: translateX(-50%) scale(0); opacity: 0; }
+  50% { transform: translateX(-50%) scale(1.5); opacity: 0.8; }
+  100% { transform: translateX(-50%) scale(3); opacity: 0; }
+}
+
+.cakeMessage {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 20px;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+.cakeButtons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.blowButton, .relightButton {
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'MS Sans Serif', sans-serif;
+  display: flex;
+  align-items: center;
+}
+
+.blowButton:active, .relightButton:active {
+  border: 2px inset #ffffff;
+}
+
+.blowButton:hover, .relightButton:hover {
+  background-color: #d0d0d0;
+}
+
+.blowButton span, .relightButton span {
+  margin-right: 5px;
+}
+
+/* Tambahkan kelas active untuk animasi */
+.active {
+  animation: blow 1s forwards;
+}
+
+@keyframes slideFromRight {
+  from { transform: translateX(50px) rotate(-5deg); opacity: 0; }
+  to { transform: translateX(0) rotate(-2deg); opacity: 1; }
+}
+
+@keyframes slideFromLeft {
+  from { transform: translateX(-50px) rotate(5deg); opacity: 0; }
+  to { transform: translateX(0) rotate(2deg); opacity: 1; }
+}
+
+.polaroid:hover {
+  transform: rotate(0) scale(1.03);
+  filter: sepia(0);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+
+.pixelNumber {
+  position: relative;
+  text-align: center;
+  margin: 15px auto;
+  width: 100%;
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.pixelNumberInner {
+  font-size: 100px;
+  font-weight: bold;
+  line-height: 1;
+  font-family: 'VT323', 'Courier New', monospace;
+  color: #00ff00;
+  text-shadow: 
+    0 0 5px #00ff00,
+    0 0 10px #00ff00;
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  letter-spacing: 2px;
+  animation: pixelPulse 2s infinite alternate;
+}
+
+.pixelGlitch {
+  position: absolute;
+  font-size: 100px;
+  font-weight: bold;
+  line-height: 1;
+  font-family: 'VT323', 'Courier New', monospace;
+  color: #ff00ff;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.7;
+  animation: glitch 3s infinite;
+}
+
+@keyframes pixelPulse {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.05); filter: brightness(1.2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(-51%, -50%) skew(0deg); clip-path: inset(10% 0 0 0); }
+  5% { transform: translate(-49%, -50%) skew(3deg); clip-path: inset(0 0 10% 0); }
+  10% { transform: translate(-51%, -51%) skew(-2deg); clip-path: inset(0 10% 0 0); }
+  15% { transform: translate(-50%, -49%) skew(0deg); clip-path: inset(0 0 0 10%); }
+  20%, 100% { transform: translate(-50%, -50%) skew(0deg); clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 600px) {
+  .pixelNumber {
+    height: 80px;
+  }
+  
+  .pixelNumberInner, .pixelGlitch {
+    font-size: 70px;
+  }
+}
+
+/* iPhone 12 Pro specific */
+@media only screen 
+  and (min-device-width: 390px) 
+  and (max-device-width: 844px) 
+  and (-webkit-min-device-pixel-ratio: 3) { 
+  
+  .container {
+    max-width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .desktop {
+    padding: 5px;
+    height: calc(100% - 22px); /* Adjust for taskbar height */
+  }
+  
+  .icons {
+    margin-top: 10px;
+  }
+  
+  /* Make the windows properly sized for iPhone */
+  .birthdayCard, 
+  .musicPlayer, 
+  .photoViewer, 
+  .notepad, 
+  .cakeWindow {
+    top: 5% !important;
+    left: 5% !important;
+    width: 90% !important;
+    height: auto !important;
+    max-height: 80vh;
+  }
+  
+  /* Adjustments for various elements */
+  .retroBanner {
+    font-size: 14px;
+    padding: 6px 4px;
+  }
+  
+  .birthdayHeading {
+    font-size: 15px;
+  }
+  
+  .messageBoxContent {
+    font-size: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  
+  .retroNote {
+    font-size: 8px;
+  }
+  
+  .retroNote p {
+    margin: 3px 0;
+  }
+}
+
+/* Orientation-specific adjustments */
+@media screen and (orientation: portrait) {
+  .desktop {
+    padding-top: 15px;
+  }
+  
+  .icons {
+    gap: 20px;
+  }
+  
+  .icon {
+    margin-bottom: 15px;
+  }
+}
+
+@media screen and (orientation: landscape) {
+  .desktop {
+    padding-top: 5px;
+  }
+  
+  .icons {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 15px;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  
+  .icon {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  
+  /* Adjust windows to be shorter in landscape */
+  .birthdayCard, 
+  .musicPlayer, 
+  .photoViewer, 
+  .notepad, 
+  .cakeWindow {
+    max-height: 70vh !important;
+  }
+}
+
+/* Handle safe areas on newer iPhones */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Media query untuk memastikan tampilan sesuai di berbagai device */
+@media (max-height: 800px) {
+  .container {
+    max-height: 600px;
+  }
+}
+
+@media (max-height: 600px) {
+  .container {
+    max-height: 500px;
+  }
+}
+
+/* Perbaikan untuk photo viewer di iPhone 12 Pro */
+@media only screen and (device-width: 390px) and (device-height: 844px) and (-webkit-min-device-pixel-ratio: 3) {
+  .photoViewer {
+    width: 95% !important;
+    max-width: 360px;
+    min-height: 360px;
+    max-height: 450px;
+    top: 5% !important;
+    left: 2.5% !important;
+  }
+  
+  .photo {
+    min-height: 220px;
+    padding-top: 30px; /* Tambah padding atas di iPhone 12 Pro */
+    padding-bottom: 50px;
+  }
+  
+  .gallerySlideshow {
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+  
+  .polaroid {
+    max-width: 280px;
+    margin: 20px auto 20px auto;
+    transform: rotate(-2deg) translateY(0);
+    aspect-ratio: auto;
+    padding: 15px 15px 20px 15px;
+  }
+  
+  .slideImage {
+    height: auto; 
+    min-height: 140px; 
+    max-height: 200px;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  
+  .polaroid p {
+    font-size: 12px;
+  }
+  
+  .photoToolbar {
+    padding: 5px;
+    bottom: 5px;
+  }
+  
+  .photoButton {
+    padding: 3px 5px;
+    font-size: 11px;
+    min-width: 60px;
+    height: 22px;
+  }
+}
+
+/* Perbaikan untuk orientasi landscape */
+@media screen and (orientation: landscape) {
+  .photoViewer {
+    max-height: 80vh !important;
+  }
+  
+  .photo {
+    min-height: 180px;
+    padding-top: 10px;
+    padding-bottom: 45px;
+  }
+  
+  .polaroid {
+    max-width: 280px;
+    padding: 15px 15px 20px 15px;
+    margin: 20px auto 15px auto;
+    aspect-ratio: auto;
+  }
+  
+  .slideImage {
+    height: auto;
+    min-height: 130px;
+    max-height: 180px;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  
+  .photoToolbar {
+    padding: 3px;
+    bottom: 3px;
+  }
+}
+
+.playerWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Media Queries untuk layar desktop lebih besar */
+@media (min-width: 1024px) {
+  .icons {
+    padding-left: 8px; /* Padding kiri lebih kecil untuk layar besar */
+  }
+  
+  .icon {
+    margin-bottom: 8px; /* Jarak antar icon lebih dekat */
+  }
+} 
+
+/* Perbaikan mobile untuk music player */
+@media screen and (max-width: 480px) {
+  .musicPlayer {
+    width: 90% !important;
+    max-width: 320px;
+    min-height: 330px;
+    max-height: 400px;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+  }
+
+  .playerContent {
+    padding: 8px 10px;
+  }
+
+  .playlistContainer {
+    max-height: 90px;
+    font-size: 10px;
+  }
+
+  .playlistItem {
+    padding: 2px 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trackName {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .playerControls {
+    margin-bottom: 4px;
+    gap: 2px;
+  }
+
+  .playerButton {
+    width: 30px;
+    height: 24px;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .timeInfo {
+    font-size: 9px;
+    margin-bottom: 2px;
+  }
+
+  .progressBar {
+    height: 6px;
+    margin-bottom: 4px;
+  }
+
+  .volumeControl {
+    margin: 3px 0;
+  }
+
+  .volumeControl span {
+    font-size: 12px;
+  }
+
+  .trackTitle, .trackArtist {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+}
+
+/* Specific fix for iPhone 12 Pro */
+@media only screen and (device-width: 390px) and (device-height: 844px) and (-webkit-min-device-pixel-ratio: 3) {
+  .musicPlayer {
+    min-height: 300px;
+    max-height: 380px;
+  }
+}
+
+/* Landscape orientation fixes */
+@media screen and (max-height: 480px) and (orientation: landscape) {
+  .musicPlayer {
+    width: 85% !important;
+    max-width: 400px;
+    min-height: 280px;
+    max-height: 320px;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+  }
+
+  .playlistContainer {
+    max-height: 70px;
+  }
+
+  .playerControls {
+    margin-bottom: 3px;
+  }
+
+  .playerButton {
+    width: 28px;
+    height: 22px;
+  }
+
+  .progressBar {
+    height: 5px;
+    margin-bottom: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthdayHeading {
+    font-size: 28px;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .birthdayHeading {
+    font-size: 24px;
+  }
+}
